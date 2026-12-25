@@ -33,8 +33,6 @@ jobs:
 
       - name: Add Google services plugin
         run: |
-          echo "--- android folder files ---"
-          ls android android/app
           if [ -f android/settings.gradle.kts ]; then
             sed -i 's|id("dev.flutter.flutter-plugin-loader") version "1.0.0"|id("dev.flutter.flutter-plugin-loader") version "1.0.0"\n    id("com.google.gms.google-services") version "4.4.2" apply false|' android/settings.gradle.kts
             sed -i 's|id("dev.flutter.flutter-gradle-plugin")|id("dev.flutter.flutter-gradle-plugin")\n    id("com.google.gms.google-services")|' android/app/build.gradle.kts
@@ -42,13 +40,21 @@ jobs:
             sed -i 's|id "dev.flutter.flutter-plugin-loader" version "1.0.0"|id "dev.flutter.flutter-plugin-loader" version "1.0.0"\n    id "com.google.gms.google-services" version "4.4.2" apply false|' android/settings.gradle
             sed -i 's|id "dev.flutter.flutter-gradle-plugin"|id "dev.flutter.flutter-gradle-plugin"\n    id "com.google.gms.google-services"|' android/app/build.gradle
           fi
-          echo "--- result ---"
-          grep -n "google-services" android/settings.gradle* android/app/build.gradle*
+
+      - name: Use fixed debug keystore
+        run: |
+          mkdir -p ~/.android
+          if [ ! -f debug.keystore ]; then
+            keytool -genkey -v -keystore debug.keystore -storepass android -keypass android -keyalg RSA -keysize 2048 -validity 10000 -alias androiddebugkey -dname "CN=Android Debug,O=Android,C=US"
+          fi
+          cp -f debug.keystore ~/.android/debug.keystore
+          echo "=== SHA-1 NIKALO ==="
+          keytool -list -v -keystore ~/.android/debug.keystore -alias androiddebugkey -storepass android -keypass android | grep -E "SHA1|SHA256"
 
       - name: Build APK
-        run: flutter build apk --release
+        run: flutter build apk --debug
 
       - uses: actions/upload-artifact@v4
         with:
           name: hub-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          path: build/app/outputs/flutter-apk/app-debug.apk
