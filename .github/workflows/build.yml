@@ -19,11 +19,11 @@ jobs:
         run: |
           mkdir -p /tmp/app_tmp
           flutter create --org com.example --project-name hub /tmp/app_tmp
-          mkdir -p lib
-          for f in main.dart login_screen.dart tournament_list_screen.dart; do
-            if [ -f "$f" ]; then mv "$f" lib/; fi
-          done
           cp -rn /tmp/app_tmp/. .
+          mkdir -p lib
+          cp -f Liv/main.dart lib/main.dart
+          cp -f Liv/login_screen.dart lib/login_screen.dart
+          cp -f Liv/Tornament_list_screen.dart lib/Tornament_list_screen.dart
 
       - name: Add packages
         run: |
