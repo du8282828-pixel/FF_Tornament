@@ -24,11 +24,26 @@ jobs:
           cp -f Liv/main.dart lib/main.dart
           cp -f Liv/login_screen.dart lib/login_screen.dart
           cp -f Liv/Tornament_list_screen.dart lib/tournament_list_screen.dart
-                  mkdir -p android/app && cp -f google-services.json android/app/google-services.json
+          mkdir -p android/app
+          cp -f google-services.json android/app/google-services.json
 
       - name: Add packages
         run: |
           flutter pub add firebase_core firebase_auth cloud_firestore google_sign_in:^6.2.1
+
+      - name: Add Google services plugin
+        run: |
+          echo "--- android folder files ---"
+          ls android android/app
+          if [ -f android/settings.gradle.kts ]; then
+            sed -i 's|id("dev.flutter.flutter-plugin-loader") version "1.0.0"|id("dev.flutter.flutter-plugin-loader") version "1.0.0"\n    id("com.google.gms.google-services") version "4.4.2" apply false|' android/settings.gradle.kts
+            sed -i 's|id("dev.flutter.flutter-gradle-plugin")|id("dev.flutter.flutter-gradle-plugin")\n    id("com.google.gms.google-services")|' android/app/build.gradle.kts
+          else
+            sed -i 's|id "dev.flutter.flutter-plugin-loader" version "1.0.0"|id "dev.flutter.flutter-plugin-loader" version "1.0.0"\n    id "com.google.gms.google-services" version "4.4.2" apply false|' android/settings.gradle
+            sed -i 's|id "dev.flutter.flutter-gradle-plugin"|id "dev.flutter.flutter-gradle-plugin"\n    id "com.google.gms.google-services"|' android/app/build.gradle
+          fi
+          echo "--- result ---"
+          grep -n "google-services" android/settings.gradle* android/app/build.gradle*
 
       - name: Build APK
         run: flutter build apk --release
