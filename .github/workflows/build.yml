@@ -23,11 +23,11 @@ jobs:
           mkdir -p lib
           cp -f Liv/main.dart lib/main.dart
           cp -f Liv/login_screen.dart lib/login_screen.dart
-          cp -f Liv/Tornament_list_screen.dart lib/Tornament_list_screen.dart
+          cp -f Liv/Tornament_list_screen.dart lib/tournament_list_screen.dart
 
       - name: Add packages
         run: |
-          flutter pub add firebase_core firebase_auth cloud_firestore google_sign_in
+          flutter pub add firebase_core firebase_auth cloud_firestore google_sign_in:^6.2.1
 
       - name: Build APK
         run: flutter build apk --release
