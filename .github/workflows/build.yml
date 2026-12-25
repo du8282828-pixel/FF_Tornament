@@ -24,6 +24,7 @@ jobs:
           cp -f Liv/main.dart lib/main.dart
           cp -f Liv/login_screen.dart lib/login_screen.dart
           cp -f Liv/Tornament_list_screen.dart lib/tournament_list_screen.dart
+                  mkdir -p android/app && cp -f google-services.json android/app/google-services.json
 
       - name: Add packages
         run: |
