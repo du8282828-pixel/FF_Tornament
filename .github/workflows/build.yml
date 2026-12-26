@@ -30,6 +30,7 @@ jobs:
       - name: Add packages
         run: |
           flutter pub add firebase_core firebase_auth cloud_firestore google_sign_in:^6.2.1
+          flutter pub add dev:flutter_launcher_icons
 
       - name: Add Google services plugin
         run: |
@@ -39,6 +40,17 @@ jobs:
           else
             sed -i 's|id "dev.flutter.flutter-plugin-loader" version "1.0.0"|id "dev.flutter.flutter-plugin-loader" version "1.0.0"\n    id "com.google.gms.google-services" version "4.4.2" apply false|' android/settings.gradle
             sed -i 's|id "dev.flutter.flutter-gradle-plugin"|id "dev.flutter.flutter-gradle-plugin"\n    id "com.google.gms.google-services"|' android/app/build.gradle
+          fi
+
+      - name: Set app name and icon
+        run: |
+          sed -i 's|android:label="[^"]*"|android:label="Last Circle"|' android/app/src/main/AndroidManifest.xml
+          grep -n "android:label" android/app/src/main/AndroidManifest.xml
+          if [ -f icon.png ]; then
+            printf 'flutter_launcher_icons:\n  android: true\n  ios: false\n  image_path: "icon.png"\n' > flutter_launcher_icons.yaml
+            dart run flutter_launcher_icons
+          else
+            echo "icon.png nahi mila, icon nahi badla"
           fi
 
       - name: Use fixed debug keystore
