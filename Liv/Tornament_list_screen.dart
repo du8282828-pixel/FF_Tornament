@@ -57,7 +57,19 @@ class TournamentListScreen extends StatelessWidget {
                   isThreeLine: start != null,
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () {
-                    // Next step: details screen with Room ID and Password
+
+
+Navigator.push(
+  context,
+  MaterialPageRoute(
+    builder: (_) => TournamentDetailScreen(tournamentId: docs[i].id),
+  ),
+);
+
+
+
+
+                    
                   },
                 ),
               );
