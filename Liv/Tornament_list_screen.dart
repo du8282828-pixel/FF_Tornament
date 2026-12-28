@@ -3,7 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
-import 'Tornament_detail_screen.dart';
+import 'tornament_detail_screen.dart';
 
 class TournamentListScreen extends StatelessWidget {
   const TournamentListScreen({super.key});
