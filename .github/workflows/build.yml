@@ -33,6 +33,15 @@ jobs:
           flutter pub add firebase_core firebase_auth cloud_firestore google_sign_in:^6.2.1
           flutter pub add dev:flutter_launcher_icons
 
+          
+          flutter pub add google_mobile_ads
+
+      - name: Add AdMob app id
+        run: |
+          sed -i 's|<application|<application|' android/app/src/main/AndroidManifest.xml
+          sed -i '0,/<\/application>/s|</application>|    <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-3940256099942544~3347511713"/>\n    </application>|' android/app/src/main/AndroidManifest.xml
+          grep -n "APPLICATION_ID" android/app/src/main/AndroidManifest.xml
+          
       - name: Add Google services plugin
         run: |
           if [ -f android/settings.gradle.kts ]; then
