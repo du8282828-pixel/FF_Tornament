@@ -32,11 +32,7 @@ jobs:
         run: |
           flutter pub add firebase_core firebase_auth cloud_firestore google_sign_in:^6.2.1
           flutter pub add dev:flutter_launcher_icons
-
-          
           flutter pub add google_mobile_ads
-
-
           flutter pub add url_launcher
 
       - name: Add AdMob app id
@@ -44,7 +40,7 @@ jobs:
           sed -i 's|<application|<application|' android/app/src/main/AndroidManifest.xml
           sed -i '0,/<\/application>/s|</application>|    <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-1829646505781158~8112487678"/>\n    </application>|' android/app/src/main/AndroidManifest.xml
           grep -n "APPLICATION_ID" android/app/src/main/AndroidManifest.xml
-          
+
       - name: Add Google services plugin
         run: |
           if [ -f android/settings.gradle.kts ]; then
@@ -55,6 +51,10 @@ jobs:
             sed -i 's|id "dev.flutter.flutter-gradle-plugin"|id "dev.flutter.flutter-gradle-plugin"\n    id "com.google.gms.google-services"|' android/app/build.gradle
           fi
 
+      - name: Add internet permission
+        run: |
+          sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/>\n    <application|' android/app/src/main/AndroidManifest.xml
+          grep -n "INTERNET" android/app/src/main/AndroidManifest.xml
 
       - name: Set app name and icon
         run: |
@@ -76,15 +76,9 @@ jobs:
           cp -f debug.keystore ~/.android/debug.keystore
           echo "=== SHA-1 NIKALO ==="
           keytool -list -v -keystore ~/.android/debug.keystore -alias androiddebugkey -storepass android -keypass android | grep -E "SHA1|SHA256"
-      - name: Add internet permission
-        run: |
-          sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/>\n    <application|' android/app/src/main/AndroidManifest.xml
-          grep -n "INTERNET" android/app/src/main/AndroidManifest.xml
-          
-          sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/>\n    <application|' android/app/src/main/AndroidManifest.xml
-          grep -n "INTERNET" android/app/src/main/AndroidManifest.xml
+
       - name: Build APK
-        run: flutter build apk --release
+        run: flutter build apk --release --no-shrink
 
       - uses: actions/upload-artifact@v4
         with:
