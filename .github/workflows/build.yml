@@ -18,7 +18,7 @@ jobs:
       - name: Create project skeleton
         run: |
           mkdir -p /tmp/app_tmp
-          flutter create --org com.example --project-name hub /tmp/app_tmp
+          flutter create --org com.lastcircle --project-name app /tmp/app_tmp
           cp -rn /tmp/app_tmp/. .
           mkdir -p lib
           cp -f Liv/main.dart lib/main.dart
