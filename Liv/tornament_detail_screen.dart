@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
-const String kRewardedAdId = 'ca-app-pub-3940256099942544/5224354917';
+const String kRewardedAdId = 'ca-app-pub-1829646505781158/2144798947';
 class TournamentDetailScreen extends StatefulWidget {
   final String tournamentId;
   const TournamentDetailScreen({super.key, required this.tournamentId});
