@@ -51,11 +51,144 @@
           }
         },
         {
+          "client_id": "82650730298-2s5qfku29ejmkgkv5pthi8dgdh7vc17g.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.hub",
+            "certificate_hash": "00ea19c1abc7e9501da046c1a601f55fa309448c"
+          }
+        },
+        {
+          "client_id": "82650730298-7hosh0hm53ubplqe8g1q8sl4g4qq0rit.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.hub",
+            "certificate_hash": "eab3e61977aee07cdda5437ec5e41a9f1f2013e7"
+          }
+        },
+        {
           "client_id": "82650730298-a5hrg21vaio5q5icgphpap6afht8havq.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.example.hub",
             "certificate_hash": "46bdfdd04fa619fda2c77144f3e20794f9981c8f"
+          }
+        },
+        {
+          "client_id": "82650730298-g69142jv7mn2piruri9unjef5neumst5.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.hub",
+            "certificate_hash": "8b8f9f8786d2e6d26e837cd3a9f90ec1cac10387"
+          }
+        },
+        {
+          "client_id": "82650730298-imghuq5hh313p26c3eicqm71cg2iq9fo.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.hub",
+            "certificate_hash": "f54bd67d4f7f30246b40d4866b18c597a708ffb6"
+          }
+        },
+        {
+          "client_id": "82650730298-ncf28e6ad5nl27p0nuor1aidadqfv605.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.hub",
+            "certificate_hash": "70909960c81ec43c20b86f96f8d04e0faa77a1eb"
+          }
+        },
+        {
+          "client_id": "82650730298-oj2pvi9cil32ckf6moabokcn263cqfif.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.hub",
+            "certificate_hash": "8a07878ee066f3edf86084db1313263d9789601e"
+          }
+        },
+        {
+          "client_id": "82650730298-p12c4581j6lf90i2peb93b1fks8oihnc.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.hub",
+            "certificate_hash": "611a244cb24c16f247a08892ea719b8305503da8"
+          }
+        },
+        {
+          "client_id": "82650730298-qgg9mqm6f42ln75g2kofnbfu4bfbde4g.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.hub",
+            "certificate_hash": "96cdc655fb612216cbb8cdbdf683b13bceb3d261"
+          }
+        },
+        {
+          "client_id": "82650730298-skthlhhejokso3lnkns2aueblivi0ht4.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.hub",
+            "certificate_hash": "586b8fdf1850b391bb90a56f5bbb2434d5262695"
+          }
+        },
+        {
+          "client_id": "82650730298-t3k6rlbuf49f5hg4tfskmc8t0fej3m84.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.hub",
+            "certificate_hash": "36a68be23edc57cc163467bd2cca60c82ebc202f"
+          }
+        },
+        {
+          "client_id": "82650730298-vo8j78qnubt5ur9l5le70lkg9lf8d1ca.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.hub",
+            "certificate_hash": "efec70ba536ebf7c25c24402ead69b64ea6fc17a"
+          }
+        },
+        {
+          "client_id": "82650730298-0gddvjperpg9a3bbardegq8ols029qea.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDu-7VaWTH7CKasmN0sH-mcTMAkY-wApjc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "82650730298-0gddvjperpg9a3bbardegq8ols029qea.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:82650730298:android:663d1bf425d89c7655ca03",
+        "android_client_info": {
+          "package_name": "com.lastcircle.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "82650730298-dorp9pp06oip16e03qqpuenr7d7jj8bp.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.lastcircle.app",
+            "certificate_hash": "af080df18fb797e56c14e307f999c67d2a49b19a"
+          }
+        },
+        {
+          "client_id": "82650730298-sbuc4t3649680d0lud7ii418ptonha8d.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.lastcircle.app",
+            "certificate_hash": "d82ca67cd06ec3e29cb9fd9c07b8d45132f70c4f"
           }
         },
         {
